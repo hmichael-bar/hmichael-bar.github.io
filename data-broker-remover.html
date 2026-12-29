@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>California Data Broker Remover</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#17231d;--mute:#5a6a61;--line:#d5ded8;--go:#0b6b4b;--gosoft:#e0f0e8;--warn:#a14a00;--warnsoft:#fdeedd;--bad:#a32035}
+@media(prefers-color-scheme:dark){:root{--bg:#111814;--card:#19231d;--ink:#e6eee9;--mute:#9db0a5;--line:#2f3d35;--go:#5cc79b;--gosoft:#1b3529;--warn:#f0ad6a;--warnsoft:#3a2915;--bad:#ff8c9c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:28px 20px 70px}h1{font-size:clamp(26px,4vw,36px);line-height:1.12;margin:0 0 6px;letter-spacing:-.02em}h2{font-size:23px;margin:0 0 6px;letter-spacing:-.01em}h3{font-size:16px;margin:20px 0 6px}
+p{margin:6px 0 12px;max-width:68ch}.mute,small{color:var(--mute)}a{color:var(--go)}
+.top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:215px 1fr;gap:24px}nav{display:flex;flex-direction:column;gap:3px;position:sticky;top:16px;align-self:start}
+nav button{all:unset;cursor:pointer;padding:10px 12px;border-radius:8px;display:flex;justify-content:space-between;gap:8px;font-size:15px}nav button:hover{background:var(--gosoft)}nav [aria-current=step]{background:var(--go);color:var(--bg);font-weight:650}
+:focus-visible{outline:3px solid var(--go)!important;outline-offset:2px}
+main{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;min-width:0}section[hidden]{display:none}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}input,textarea,select{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px}.chk{display:flex;gap:10px;font-weight:400;font-size:15px;align-items:flex-start}.chk input{width:18px;height:18px;margin:3px 0 0;flex:none}
+.b{display:inline-block;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--go);background:var(--go);color:var(--bg);padding:9px 15px;border-radius:8px;text-decoration:none;margin:8px 8px 4px 0}.b.q{background:none;color:var(--go)}.b.s{padding:5px 10px;font-size:14px;margin:0 6px 0 0}
+.note{border-radius:8px;padding:11px 14px;margin:14px 0;background:var(--gosoft)}.note.w{background:var(--warnsoft)}
+.chips span{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:3px 9px;margin:0 6px 6px 0;font-size:14px}
+.site{border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:1fr 165px;gap:6px 14px;align-items:start}.site b{font-size:16px}.site p{margin:2px 0 8px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+.bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--go)}.big{font-size:42px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.res{font-weight:700}.yes{color:var(--bad)}.mid{color:var(--warn)}.no{color:var(--go)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}nav{position:static;flex-direction:row;overflow-x:auto}nav button{white-space:nowrap;flex:none}main{padding:18px}.site{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1>California Data Broker Remover</h1><p class="mute">Get off data broker and people-search sites, then prove it worked. Your details stay in this browser.</p></div>
+<div><button class="b q" id="demo">Try a made-up person</button></div></div>
+<div class="grid"><nav aria-label="Steps" id="nav"></nav><main>
+<section><h2>Your details</h2><p>These build your name variations and fill in requests. Nothing is sent anywhere.</p>
+<div class="row"><div><label for="first">First name</label><input id="first" data-p></div><div><label for="middle">Middle name</label><input id="middle" data-p></div><div><label for="last">Last name</label><input id="last" data-p></div><div><label for="age">Age</label><input id="age" data-p inputmode="numeric"></div></div>
+<label for="other">Other names or spellings, separated by commas</label><input id="other" data-p>
+<label for="cities">California cities you've lived in</label><input id="cities" data-p>
+<label for="relatives">Relatives' full names (helps spot your listing)</label><input id="relatives" data-p>
+<label for="email">Email for opt-outs. A separate one is best.</label><input id="email" data-p type="email">
+<label class="chk"><input type="checkbox" id="save"> <span>Remember this on this device. Leave it off on a shared computer.</span></label>
+<h3>Search for all of these</h3><div class="chips" id="vars"></div>
+<button class="b" data-go="1">Next: file with the state</button><button class="b q" id="wipe">Erase everything</button></section>
+<section><h2>File one request with the state (DROP)</h2><p>DROP is California's free tool. One request goes to more than 600 registered data brokers. Only you can verify that you live in California, so you file it yourself.</p>
+<ol><li>Open DROP and verify that you're a California resident.</li><li>Add every name, email, phone and address you've used. More details mean more matches.</li><li>Submit it and save your 8-digit DROP ID somewhere private.</li></ol>
+<a class="b" href="https://consumer.drop.privacy.ca.gov" target="_blank" rel="noreferrer">Open DROP</a><a class="b q" href="https://consumer.drop.privacy.ca.gov/dropstatus" target="_blank" rel="noreferrer">Check my status</a>
+<label for="filed">Date you filed</label><input type="date" id="filed" data-p style="max-width:220px"><div id="dropmsg"></div>
+<div class="note">DROP doesn't cover everything. Brokers can keep exempt data, and sites that never registered may still list you. That's what the next step is for.</div><button class="b" data-go="2">Next: people-search sites</button></section>
+<section><h2>People-search sites</h2><p>Search each site, set what you found, then send the opt-out. You finish any CAPTCHA or phone code yourself.</p>
+<details><summary><b>Is this listing me?</b> Check one that looks close</summary><div class="row"><div><label for="ln">Name shown</label><input id="ln"></div><div><label for="lc">City shown</label><input id="lc"></div><div><label for="la">Age shown</label><input id="la"></div><div><label for="lr">Relatives shown</label><input id="lr"></div></div><button class="b q" id="chk">Check it</button> <span id="mres" role="status"></span></details>
+<h3>Request text</h3><textarea id="req" rows="7" readonly></textarea><button class="b q" id="copy">Copy text</button><span id="cp" role="status"></span><div id="sites"></div></section>
+<section><h2>Safe at Home</h2><p>A free state program that gives people in danger a substitute mailing address. Check whether you may qualify. Your answers aren't saved.</p><div id="sah">
+<label class="chk"><input type="checkbox" value="live"><span>I live in California</span></label>
+<label class="chk"><input type="checkbox" value="fear"><span>I'm afraid for my safety, or for a child or dependent adult in my care</span></label><h3>And at least one of these</h3>
+<label class="chk"><input type="checkbox" value="cat"><span>I'm a victim of domestic violence, stalking, sexual assault, human trafficking, child abduction, or elder or dependent adult abuse</span></label>
+<label class="chk"><input type="checkbox" value="cat"><span>I've faced threats, violence or harassment over my link to reproductive or gender-affirming care, as a worker, volunteer or patient</span></label>
+<label class="chk"><input type="checkbox" value="cat"><span>I've faced threats, violence or harassment because I work for a public agency</span></label>
+<label class="chk"><input type="checkbox" value="cat"><span>I live with someone who fits one of these</span></label></div><div id="sahres" class="note" role="status"></div>
+<p>You apply with a trained counselor, not online. It doesn't erase what's already posted, and private companies don't have to accept the address. If you have minor children, the law requires the program to notify their other custodial parent, so ask the counselor about that first.</p>
+<a class="b" href="https://www.sos.ca.gov/registries/safe-home/where-find-an-enrolling-agency" target="_blank" rel="noreferrer">Find an enrolling agency</a><p class="mute">In immediate danger, call 911. Someone watching your devices could see this page, so use a safer device if you're worried.</p></section>
+<section><h2>Catch late brokers</h2><p>Copy the broker list from your DROP status page and paste it here, one broker per line with its status. This finds brokers still pending after the deadline.</p>
+<label for="paste">Broker and status</label><textarea id="paste" rows="7" placeholder="Example Data Co, Pending"></textarea><button class="b" id="late">Find late brokers</button><div id="lateout" role="status"></div></section>
+<section><h2>Proof</h2><p>Search again about once a month. Listings can come back when a site buys new data.</p><div id="proof"></div><button class="b q" id="exp">Download my report</button></section>
+</main></div><p class="mute"><small>Not legal advice, and not run by the State of California. No tool can guarantee total removal: public records and people who know you can still reveal information. Opt-out links credit: Yael Grauer's Big Ass Data Broker Opt-Out List.</small></p></div>
+<script>// Scores how likely a listing is to be about you. Runs in the browser and in Node.
+(function (root) {
+  const norm = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
+  function jw(a, b) { // Jaro-Winkler similarity, 0 to 1
+    if (a === b) return a ? 1 : 0; if (!a || !b) return 0;
+    const w = Math.max(0, Math.floor(Math.max(a.length, b.length) / 2) - 1), A = [], B = []; let m = 0;
+    for (let i = 0; i < a.length; i++) for (let j = Math.max(0, i - w); j < Math.min(b.length, i + w + 1); j++)
+      if (!B[j] && a[i] === b[j]) { A[i] = B[j] = true; m++; break; }
+    if (!m) return 0;
+    const x = [...a].filter((_, i) => A[i]), y = [...b].filter((_, i) => B[i]);
+    const t = x.filter((c, i) => c !== y[i]).length / 2, s = (m / a.length + m / b.length + (m - t) / m) / 3;
+    let p = 0; while (p < 4 && a[p] && a[p] === b[p]) p++;
+    return s + p * 0.1 * (1 - s);
+  }
+  const tok = (a, b) => (a.length === 1 || b.length === 1) ? (a[0] === b[0] ? 0.8 : 0) : jw(a, b);
+  function variants(p) {
+    const f = norm(p.first), m = norm(p.middle), l = norm(p.last), out = new Set(), add = (...x) => { const s = x.filter(Boolean).join(" "); if (s.includes(" ")) out.add(s); };
+    if (f && l) { add(f, l); add(f, m, l); add(f[0], l); if (m) { add(f, m[0], l); add(m, l); add(m[0], l); add(m, f, l); } add(l, f); }
+    (p.other || "").split(/[,\n]/).map(norm).forEach(s => s && add(s));
+    return [...out];
+  }
+  function names(p, listing) { // [first-name similarity, last-name similarity] for the best variant
+    const L = norm(listing).split(" "), l = norm(p.last); let best = [0, 0];
+    for (const v of variants(p)) {
+      const t = v.split(" "), last = t.includes(l) ? l : t[t.length - 1], firsts = t.filter(x => x !== last);
+      const li = L.map(x => jw(x, last)), k = li.indexOf(Math.max(...li)), rest = L.filter((_, i) => i !== k);
+      const fs = firsts.length && rest.length ? Math.max(...rest.map(r => tok(r, firsts[0]))) : 0;
+      if (fs + li[k] > best[0] + best[1]) best = [fs, li[k]];
+    }
+    return best;
+  }
+  const list = s => (s || "").split(/[,\n]/).map(norm).filter(Boolean);
+  function features(p, x) {
+    const [f, l] = names(p, x.name), C = list(p.cities), c = norm(x.city), R = list(p.relatives), r = list(x.relatives);
+    const age = +p.age && +x.age ? Math.abs(p.age - x.age) : null;
+    return [f, l, f * l, c && C.length ? (C.some(k => jw(k, c) > 0.93) ? 1 : -1) : 0, age === null ? 0 : age <= 1 ? 1 : age <= 3 ? 0 : -1,
+      R.length && r.length ? (r.some(a => R.some(b => jw(a, b) > 0.92)) ? 1 : -0.5) : 0];
+  }
+  const score = (w, x) => 1 / (1 + Math.exp(-(w.bias + w.weights.reduce((s, v, i) => s + v * x[i], 0))));
+  const api = { norm, jw, variants, features, score };
+  if (typeof module !== "undefined") module.exports = api; else root.Match = api;
+})(this);
+</script><script>// Written by ml/train.js. Trained on made-up people only.
+var MODEL = {"weights":[3.7815,-2.6101,4.2977,1.1845,3.2437,1.7309],"bias":-5.4604};
+</script><script>// Official opt-out pages. Cross-checked against the Big Ass Data Broker Opt-Out List (5 Dec 2026),
+// except the two marked verify. Sites move these pages, so report broken links.
+var BROKERS = [
+ {n:"Whitepages",s:"https://www.whitepages.com/",o:"https://www.whitepages.com/suppression_requests",t:"You need the link to your listing. They call you with a code."},
+ {n:"Spokeo",s:"https://www.spokeo.com/search",o:"https://www.spokeo.com/optout",t:"Paste your listing link and email, then click the link they email you."},
+ {n:"BeenVerified",s:"https://www.beenverified.com/app/optout/search",o:"https://www.beenverified.com/app/optout/search",t:"One opt-out per email address. Also covers PeopleLooker and PeopleSmart."},
+ {n:"Intelius / PeopleConnect",s:"https://www.intelius.com/",o:"https://suppression.peopleconnect.us/login",t:"One request also covers TruthFinder, Instant Checkmate, US Search and ZabaSearch."},
+ {n:"TruePeopleSearch",s:"https://www.truepeoplesearch.com/",o:"https://www.truepeoplesearch.com/removal",t:"Finish the CAPTCHA yourself, then click the link they email you.",v:1},
+ {n:"FastPeopleSearch",s:"https://www.fastpeoplesearch.com/",o:"https://www.fastpeoplesearch.com/removal",t:"Finish the CAPTCHA yourself, then click the link they email you.",v:1},
+ {n:"Radaris",s:"https://radaris.com/",o:"https://radaris.com/control-privacy",t:"Use the link from View Profile. Ignore sponsored results."},
+ {n:"MyLife",s:"https://www.mylife.com",o:"https://www.mylife.com/privacyrequest",t:"Don't upload your driver's license. Emailing privacy@mylife.com with your listing link is another way."},
+ {n:"That's Them",s:"https://thatsthem.com/",o:"https://thatsthem.com/optout",t:"Skip the paid identity protection offer."},
+ {n:"SmartBackgroundChecks",s:"https://www.smartbackgroundchecks.com/",o:"https://www.smartbackgroundchecks.com/optout",t:"Likely removes you from PeopleFinders too."},
+ {n:"CheckPeople",s:"https://checkpeople.com/privacy-rights",o:"https://checkpeople.com/opt-out",t:"Asks for your birth date and legal name, so confirm they have you first."},
+ {n:"SearchPeopleFree",s:"https://www.searchpeoplefree.com/",o:"https://www.searchpeoplefree.com/opt-out",t:"Search by name, phone, address and email."},
+ {n:"PeopleSearchNow",s:"https://www.peoplesearchnow.com/",o:"https://www.peoplesearchnow.com/opt-out",t:""},
+ {n:"InfoTracer",s:"https://www.infotracer.com",o:"https://infotracer.com/optout/",t:""},
+ {n:"Acxiom",s:"",o:"https://www.acxiom.com/optout/",t:"Sells marketing data and has no free search. Just opt out."}
+];
+</script><script>const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], KEY = "ca-remover";
+const STEPS = ["Your details", "State request", "People-search sites", "Safe at Home", "Late brokers", "Proof"], DAY = 864e5;
+const ST = ["Not checked", "Nothing found", "Found", "Opt-out sent", "Gone", "Came back"];
+let S = { p: {}, sites: {}, late: [] }, demo = false;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const nice = d => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+function save() { try { if ($("#save").checked && !demo) localStorage.setItem(KEY, JSON.stringify(S)); else if (!demo) localStorage.removeItem(KEY); } catch (e) {} }
+function go(i) { $$("main section").forEach((s, k) => s.hidden = k !== i); $$("#nav button").forEach((b, k) => k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")); scrollTo(0, 0); }
+$("#nav").innerHTML = STEPS.map(s => `<button type="button">${s}</button>`).join(""); $$("#nav button").forEach((b, i) => b.onclick = () => go(i)); $$("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+// New requests can take up to 90 days, and brokers only started processing on 1 Aug 2026.
+const due = f => new Date(Math.max(Date.parse(f), Date.parse("2026-08-01")) + 90 * DAY);
+function render() {
+  $$("[data-p]").forEach(i => { if (document.activeElement !== i) i.value = S.p[i.id] || ""; });
+  const p = S.p, v = Match.variants(p); $("#vars").innerHTML = v.length ? v.map(x => `<span>${esc(x)}</span>`).join("") : `<small>Add your first and last name to see them.</small>`;
+  const f = p.filed; $("#dropmsg").innerHTML = f ? `<div class="note ${due(f) < Date.now() ? "w" : ""}">${due(f) < Date.now() ? `Brokers should have answered by about <b>${nice(due(f))}</b>. Check your status, then use Late brokers.` : `Give brokers until about <b>${nice(due(f))}</b>, then check your status.`}</div>` : "";
+  $("#req").value = `I am a California resident. Please delete my personal information, and do not sell or share it, under the California Consumer Privacy Act (Civil Code 1798.105 and 1798.120).\n\nName: ${[p.first, p.middle, p.last].filter(Boolean).join(" ") || "[name]"}\nListing: [paste the link to your listing]\nReply to: ${p.email || "[email]"}\n\nPlease confirm when this is done.`;
+  $("#sites").innerHTML = BROKERS.map((b, i) => { const s = S.sites[b.n] || {}; return `<div class="site"><div><b>${b.n}</b><p class="mute">${b.t}${b.v ? " Link not yet confirmed for this build." : ""}</p>${b.s && b.s !== b.o ? `<a class="b q s" target="_blank" rel="noreferrer" href="${b.s}">Search</a>` : ""}<a class="b s" target="_blank" rel="noreferrer" href="${b.o}">Opt out</a></div><div><select data-i="${i}" aria-label="${b.n} status">${ST.map(x => `<option ${x === (s.st || ST[0]) ? "selected" : ""}>${x}</option>`).join("")}</select>${s.on ? `<small>${nice(s.on)}${s.st === "Opt-out sent" || s.st === "Gone" ? `. Check again ${nice(Date.parse(s.on) + 30 * DAY)}` : ""}</small>` : ""}</div></div>`; }).join("");
+  $$("#sites select").forEach(e => e.onchange = () => { const n = BROKERS[e.dataset.i].n, s = S.sites[n] || { ever: false, log: [] }; s.st = e.value; s.on = today(); if (["Found", "Opt-out sent", "Gone", "Came back"].includes(e.value)) s.ever = true; s.log.push([s.on, s.st]); S.sites[n] = s; save(); render(); });
+  const all = Object.entries(S.sites).filter(([, s]) => s.st !== ST[0]), ever = all.filter(([, s]) => s.ever), gone = ever.filter(([, s]) => s.st === "Gone"), pc = ever.length ? Math.round(100 * gone.length / ever.length) : 0;
+  $("#proof").innerHTML = ever.length ? `<div class="big">${gone.length} of ${ever.length}</div><p>listings confirmed gone (${pc}%)</p><div class="bar" role="img" aria-label="${pc}% gone"><i style="width:${pc}%"></i></div><p class="mute">${all.length} of ${BROKERS.length} sites checked. A sent request doesn't count until you've searched again and it's gone.</p><table><tr><th>Site</th><th>Now</th><th>History</th></tr>${ever.map(([n, s]) => `<tr><td>${esc(n)}</td><td>${s.st}</td><td><small>${s.log.map(l => `${nice(l[0])}: ${l[1]}`).join("<br>")}</small></td></tr>`).join("")}</table>` : `<div class="note">No results yet. Search the people-search sites and record what you find. Your score appears here.</div>`;
+}
+$$("[data-p]").forEach(i => i.oninput = () => { S.p[i.id] = i.value; save(); render(); }); $("#save").onchange = save;
+$("#wipe").onclick = () => { S = { p: {}, sites: {}, late: [] }; demo = false; $("#save").checked = false; try { localStorage.removeItem(KEY); } catch (e) {} ["#paste", "#ln", "#lc", "#la", "#lr"].forEach(q => $(q).value = ""); $("#lateout").innerHTML = $("#mres").innerHTML = ""; $$("#sah input").forEach(x => x.checked = false); sah(); render(); };
+$("#copy").onclick = async () => { try { await navigator.clipboard.writeText($("#req").value); $("#cp").textContent = "Copied"; } catch (e) { $("#req").select(); $("#cp").textContent = "Press Ctrl+C or Cmd+C to copy"; } };
+$("#chk").onclick = () => { if (!S.p.first || !S.p.last || !$("#ln").value) return void ($("#mres").textContent = "Add your name in step 1 and the name on the listing."); const k = Match.score(MODEL, Match.features(S.p, { name: $("#ln").value, city: $("#lc").value, age: $("#la").value, relatives: $("#lr").value })); $("#mres").innerHTML = k > .8 ? `<span class="res yes">Probably you.</span> Opt out.` : k > .35 ? `<span class="res mid">Could be you.</span> Compare the address before you opt out.` : `<span class="res no">Probably someone else.</span>`; };
+function sah() { const c = $$("#sah input:checked").map(x => x.value), r = $("#sahres"); r.textContent = c.includes("live") && c.includes("fear") && c.includes("cat") ? "You may qualify. An enrolling agency makes the final call with you." : "Check what applies to you. This is only a guide, so call (916) 653-6814 if you're unsure."; } $$("#sah input").forEach(x => x.onchange = sah);
+$("#late").onclick = () => {
+  const f = S.p.filed, rows = $("#paste").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(.*?)[\s,;:|\t-]*(pending|(?:record )?(?:deleted|not found|exempt|opted[ -]?out(?: of sale)?))\.?$/i); return m ? { n: m[1].replace(/^"|"$/g, "").trim(), s: m[2].toLowerCase() } : null; }), ok = rows.filter(r => r && r.n), bad = rows.length - ok.length, pend = ok.filter(r => r.s === "pending"), o = $("#lateout");
+  if (!f) return void (o.innerHTML = `<div class="note w">Add the date you filed in State request first.</div>`); if (!ok.length) return void (o.innerHTML = `<div class="note w">I couldn't read any lines. Use one broker per line, like "Example Data Co, Pending".</div>`);
+  const d = due(f), over = Math.floor((Date.now() - d) / DAY); let h = `<p><b>${pend.length}</b> of ${ok.length} brokers are still pending.${bad ? ` ${bad} line${bad > 1 ? "s" : ""} couldn't be read.` : ""}</p>`;
+  if (pend.length && over > 0) h += `<div class="note w">These look about ${over} days late. Some may have registered recently and have a later deadline, so say "appears late".</div><textarea rows="11" readonly aria-label="Complaint draft">${esc(`I submitted a deletion request through DROP on ${nice(f)}. As of ${nice(today())}, my DROP status page still shows these data brokers as pending, and they appear to be past the deadline to process my request:\n\n${pend.map(r => "- " + r.n).join("\n")}\n\nPlease review whether they are complying with the Delete Act. I can provide a screenshot of my status page.`)}</textarea><a class="b" target="_blank" rel="noreferrer" href="https://privacy.ca.gov/submit-a-complaint/">Open the state complaint form</a>`;
+  else if (pend.length) h += `<div class="note">They still have until about ${nice(d)}. Check again then.</div>`; else h += `<div class="note">Every broker you pasted has answered.</div>`; o.innerHTML = h;
+};
+$("#exp").onclick = () => { const r = ["site,status,last_checked,history", ...Object.entries(S.sites).map(([n, s]) => [n, s.st, s.on, s.log.map(l => l.join(" ")).join(" > ")].map(x => `"${x}"`).join(","))].join("\n"), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([r], { type: "text/csv" })); a.download = "removal-report.csv"; a.click(); };
+$("#demo").onclick = () => { demo = true; $("#save").checked = false; const d = n => new Date(Date.now() - n * DAY).toISOString().slice(0, 10), mk = (...l) => ({ st: l[l.length - 1][1], on: l[l.length - 1][0], ever: true, log: l });
+  S = { p: { first: "Jordan", middle: "Avery", last: "Exampleton", age: "34", other: "Jordy Exampleton", cities: "Fresno, Oakland", relatives: "Casey Exampleton", email: "jordan@example.com", filed: "2026-06-15" }, late: [], sites: { "Whitepages": mk([d(40), "Found"], [d(39), "Opt-out sent"], [d(8), "Gone"]), "Spokeo": mk([d(40), "Found"], [d(38), "Opt-out sent"], [d(8), "Gone"]), "TruePeopleSearch": mk([d(40), "Found"], [d(36), "Opt-out sent"], [d(20), "Gone"], [d(3), "Came back"]), "Radaris": mk([d(12), "Found"], [d(12), "Opt-out sent"]) } };
+  $("#paste").value = "Example Data Co, Pending\nSample Lists Inc, Record deleted\nPlaceholder Marketing LLC, Pending\nDemo Records, Record not found"; $("#ln").value = "Avery Exampletun"; $("#lc").value = "Oakland"; $("#la").value = "35"; $("#lr").value = "Casey Exampleton"; render(); go(0); };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.p) { S = s; $("#save").checked = true; } } catch (e) {} sah(); render(); go(0);
+</script></body></html>
